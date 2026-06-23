@@ -1,0 +1,20 @@
+# CV Processor — Python dependencies
+# Install with: pip install -r requirements.txt
+
+# Data validation
+pydantic>=2.0,<3.0
+
+# PDF text extraction
+pdfplumber>=0.10,<1.0
+
+# DOCX text extraction
+python-docx>=1.0,<2.0
+
+# PowerPoint template filling
+python-pptx>=0.6,<1.0
+
+# OpenAI SDK
+openai>=1.0,<2.0
+
+# Environment variable loading (optional but recommended)
+python-dotenv>=1.0,<2.0

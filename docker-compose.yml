@@ -1,0 +1,40 @@
+services:
+  n8n:
+    image: docker.n8n.io/n8nio/n8n:2.17.5
+    container_name: n8n-cv-agent
+    ports:
+      - "5678:5678"
+    environment:
+      - TZ=Europe/Lisbon
+      - GENERIC_TIMEZONE=Europe/Lisbon
+      - NODES_EXCLUDE=[]
+      - N8N_RESTRICT_FILE_ACCESS_TO=/data
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - OPENAI_MODEL=${OPENAI_MODEL:-gpt-5.4}
+      - OPENAI_TEMPERATURE=${OPENAI_TEMPERATURE}
+      - OPENAI_TIMEOUT=${OPENAI_TIMEOUT}
+      - OPENAI_MAX_TOKENS=${OPENAI_MAX_TOKENS}
+      - MIN_RESUME_CHARS=${MIN_RESUME_CHARS}
+    volumes:
+      - n8n_data:/home/node/.n8n
+      - "C:/n8n-cv-agent:/data"
+    restart: unless-stopped
+
+  python-worker:
+    build:
+      context: .
+      dockerfile: Dockerfile.worker
+    container_name: cv-processor
+    volumes:
+      - "C:/n8n-cv-agent:/data"
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - OPENAI_MODEL=${OPENAI_MODEL:-gpt-5.4}
+      - OPENAI_TEMPERATURE=${OPENAI_TEMPERATURE}
+      - OPENAI_TIMEOUT=${OPENAI_TIMEOUT}
+      - OPENAI_MAX_TOKENS=${OPENAI_MAX_TOKENS}
+      - MIN_RESUME_CHARS=${MIN_RESUME_CHARS}
+    restart: unless-stopped
+
+volumes:
+  n8n_data:

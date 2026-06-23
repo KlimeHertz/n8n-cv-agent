@@ -1,0 +1,12 @@
+FROM python:3.11-slim
+
+WORKDIR /app
+
+COPY cv_processor/requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt flask
+
+COPY cv_processor/ /app/cv_processor/
+COPY api_server.py /app/
+
+EXPOSE 5000
+CMD ["python3", "api_server.py"]
